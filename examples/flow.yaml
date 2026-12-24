@@ -1,0 +1,19 @@
+name: release-notes
+nodes:
+  - name: Commits
+    type: gwenflow.httpRequest
+    parameters:
+      url: https://api.github.com/repos/gwenlake/gwenflow/commits
+      query_params: { per_page: 10 }
+  - name: Notes
+    type: gwenflow.Agent
+    parameters:
+      model: openai/gpt-6-luna
+      instructions: Be factual.
+      task: "Write release notes from these commits: {Commits}"
+  - name: Save
+    type: gwenflow.jsonWriter
+    parameters: { file: notes.json }
+connections:
+  Commits: [[{ node: Notes }]]
+  Notes: [[{ node: Save }]]

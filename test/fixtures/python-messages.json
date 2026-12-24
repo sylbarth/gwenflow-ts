@@ -1,0 +1,23 @@
+[
+  { "role": "system", "content": "s" },
+  {
+    "role": "user",
+    "content": [
+      { "content": "hi", "kind": "text" },
+      {
+        "url": null,
+        "data": "aGk=",
+        "media_type": "image/png",
+        "detail": "high",
+        "extra": {},
+        "kind": "image"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "tool_calls": [{ "id": "c1", "type": "function", "function": { "name": "f", "arguments": "{\"a\":1}" } }],
+    "thinking_parts": [{ "content": "hm", "extra": { "signature": "s" }, "kind": "thinking" }]
+  },
+  { "role": "tool", "content": "42", "tool_call_id": "c1", "extra": { "tool_metadata": { "k": [1] } } }
+]
